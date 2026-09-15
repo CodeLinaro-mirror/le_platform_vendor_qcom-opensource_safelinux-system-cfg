@@ -46,6 +46,18 @@
 	qcom,dst-perms = <QCOM_PERM_RW QCOM_PERM_RW>;
 };
 
+&soc {
+	tcsr_compute_signal_glb: syscon@1fd8000 {
+		compatible = "syscon";
+		reg = <0x0 0x1fd8000 0x0 0x1000>;
+		qcom,is-shared;
+		qcom,is-iomem;
+		gunyah-label = <0x82>;
+		qcom,dst-vmids = <AC_VM_GVM_1 AC_VM_GVM_2>;
+		qcom,dst-perms = <QCOM_PERM_READ QCOM_PERM_READ>;
+	};
+};
+
 
 &non_ecc_heap_mem {
 	/* reserve 5.25GB non-ecc memory for VM-specific configuration */
@@ -370,6 +382,7 @@
 				&qupv3_id_1
 				&qupv3_id_2
 				&ipc_shared_mem
+				&tcsr_compute_signal_glb
 				>;
 		enable-gvm-dump;
 		virtio-backends = <&auto_vm_be0

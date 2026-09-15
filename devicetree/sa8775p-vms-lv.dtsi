@@ -284,6 +284,7 @@
 				&qupv3_id_0
 				&qupv3_id_1
 				&qupv3_id_2
+				&tcsr_compute_signal_glb
 				>;
 		enable-gvm-dump;
 		virtio-backends = <&auto_vm1_be0
