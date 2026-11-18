@@ -361,7 +361,16 @@
 				&auto_vm_0_mem_2
 				&auto_vm_0_mem_3
 				>;
-		shared-regions = <&glink_cma_mem &gptp_timedata_mem &vm_cp_pixel &vm_cp_bitstream &tlmm &qupv3_id_0 &qupv3_id_1 &qupv3_id_2 &ipc_shared_mem>;
+		shared-regions = <&vm_0_glink_cma_mem
+				&gptp_timedata_mem
+				&vm_cp_pixel
+				&vm_cp_bitstream
+				&tlmm
+				&qupv3_id_0
+				&qupv3_id_1
+				&qupv3_id_2
+				&ipc_shared_mem
+				>;
 		enable-gvm-dump;
 		virtio-backends = <&auto_vm_be0
 				&auto_vm_be1
@@ -450,7 +459,7 @@
 	#size-cells = <2>;
 	ranges;
 
-	glink_cma_mem: glink_cma_mem@908c7000 {
+	vm_0_glink_cma_mem: vm_0_glink_cma_mem@908c7000 {
 		no-map;
 		reg = <0x0 0x908c7000 0x0 0x12000>;
 		qcom,dst-vmids = <AC_VM_CDSP_Q6_ELF>;
