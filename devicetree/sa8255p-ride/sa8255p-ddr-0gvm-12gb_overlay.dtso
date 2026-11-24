@@ -11,3 +11,11 @@
 
 &{/reserved-memory} {
 };
+
+&ramcarveout_mem {
+	reg = <0xB 0xF0000000 0x0 0x04000000>;
+};
+
+&journal_region {
+	reg = <0xB 0xF0000000 0x0 0x04000000>;
+};
