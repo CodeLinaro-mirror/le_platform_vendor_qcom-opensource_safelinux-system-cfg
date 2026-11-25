@@ -48,11 +48,6 @@
 		compatible = "qcom,smcinvoke";
 	};
 
-	qcom_tzffi {
-		compatible = "qcom,tzffi";
-		memory-region = <&tz_ffi_mem>;
-	};
-
 	gpio-keys {
 		compatible = "gpio-keys";
 
@@ -85,6 +80,326 @@
 	tz_end_count {
 		compatible = "qcom,nhlos-logs-io", "qcom,nhlos-logs";
 		memory-region = <&tz_end_count>;
+	};
+
+	mem_dump {
+		compatible = "qcom,mem-dump";
+		memory-region = <&dump_mem>;
+
+		c0_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x0>;
+		};
+
+		c100_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x1>;
+		};
+
+		c200_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x2>;
+		};
+
+		c300_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x3>;
+		};
+
+		c400_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x4>;
+		};
+
+		c500_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x5>;
+		};
+
+		c600_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x6>;
+		};
+
+		c700_context {
+			qcom,dump-size = <0x800>;
+			qcom,dump-id = <0x7>;
+		};
+
+		c0_scandump: c0_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x130>;
+		};
+
+		c100_scandump: c100_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x131>;
+		};
+
+		c200_scandump: c200_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x132>;
+		};
+
+		c300_scandump: c300_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x133>;
+		};
+
+		c10000_scandump: c10000_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x134>;
+		};
+
+		c10100_scandump: c10100_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x135>;
+		};
+
+		c10200_scandump: c10200_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x136>;
+		};
+
+		c10300_scandump: c10300_scandump {
+			qcom,dump-size = <0x40000>;
+			qcom,dump-id = <0x137>;
+		};
+
+		cpuss_reg: cpuss_reg {
+			qcom,dump-size = <0x20000>;
+			qcom,dump-id = <0xef>;
+		};
+
+		etf_reg {
+			qcom,dump-size = <0x1000>;
+			qcom,dump-id = <0x101>;
+		};
+
+		etf_swao {
+			qcom,dump-size = <0x8400>;
+			qcom,dump-id = <0xf1>;
+		};
+
+		etfswao_reg {
+			qcom,dump-size = <0x1000>;
+			qcom,dump-id = <0x102>;
+		};
+
+		etr_reg {
+			qcom,dump-size = <0x1000>;
+			qcom,dump-id = <0x100>;
+		};
+
+		fcm {
+			qcom,dump-size = <0x8400>;
+			qcom,dump-id = <0xee>;
+		};
+
+		l1_dcache0 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x80>;
+		};
+
+		l1_dcache100 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x81>;
+		};
+
+		l1_dcache200 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x82>;
+		};
+
+		l1_dcache300 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x83>;
+		};
+
+		l1_dcache10000 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x84>;
+		};
+
+		l1_dcache10100 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x85>;
+		};
+
+		l1_dcache10200 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x86>;
+		};
+
+		l1_dcache10300 {
+			qcom,dump-size = <0x12100>;
+			qcom,dump-id = <0x87>;
+		};
+
+		l1_dtlb10000 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x44>;
+		};
+
+		l1_dtlb10100 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x45>;
+		};
+
+		l1_dtlb10200 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x46>;
+		};
+
+		l1_dtlb10300 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x47>;
+		};
+
+		l1_icache0 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x60>;
+		};
+
+		l1_icache100 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x61>;
+		};
+
+		l1_icache200 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x62>;
+		};
+
+		l1_icache300 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x63>;
+		};
+
+		l1_icache10000 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x64>;
+		};
+
+		l1_icache10100 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x65>;
+		};
+
+		l1_icache10200 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x66>;
+		};
+
+		l1_icache10300 {
+			qcom,dump-size = <0x26100>;
+			qcom,dump-id = <0x67>;
+		};
+
+		l1_itlb10000 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x24>;
+		};
+
+		l1_itlb10100 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x25>;
+		};
+
+		l1_itlb10200 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x26>;
+		};
+
+		l1_itlb10300 {
+			qcom,dump-size = <0x300>;
+			qcom,dump-id = <0x27>;
+		};
+
+		l2_cache10000 {
+			qcom,dump-size = <0x90100>;
+			qcom,dump-id = <0xc4>;
+		};
+
+		l2_cache10100 {
+			qcom,dump-size = <0x90100>;
+			qcom,dump-id = <0xc5>;
+		};
+
+		l2_cache10200 {
+			qcom,dump-size = <0x90100>;
+			qcom,dump-id = <0xc6>;
+		};
+
+		l2_cache10300 {
+			qcom,dump-size = <0x90100>;
+			qcom,dump-id = <0xc7>;
+		};
+
+		l2_tlb0 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x120>;
+		};
+
+		l2_tlb100 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x121>;
+		};
+
+		l2_tlb200 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x122>;
+		};
+
+		l2_tlb300 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x123>;
+		};
+
+		l2_tlb10000 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x124>;
+		};
+
+		l2_tlb10100 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x125>;
+		};
+
+		l2_tlb10200 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x126>;
+		};
+
+		l2_tlb10300 {
+			qcom,dump-size = <0x6100>;
+			qcom,dump-id = <0x127>;
+		};
+
+		misc_data {
+			qcom,dump-size = <0x1000>;
+			qcom,dump-id = <0xe8>;
+		};
+
+		pmic {
+			qcom,dump-size = <0x80000>;
+			qcom,dump-id = <0xe4>;
+		};
+
+		rpmh {
+			qcom,dump-size = <0x2000000>;
+			qcom,dump-id = <0xec>;
+		};
+
+		rpm_sw {
+			qcom,dump-size = <0x28000>;
+			qcom,dump-id = <0xea>;
+		};
+
+		tmc_etf {
+			qcom,dump-size = <0x10000>;
+			qcom,dump-id = <0xf0>;
+		};
 	};
 };
 
@@ -144,8 +459,24 @@
 	status = "okay";
 };
 
+&scmi38 {
+        status = "okay";
+};
+
+&scmi40 {
+        status = "okay";
+};
+
+&scmi42 {
+	status = "okay";
+};
+
 &scmi63 {
 	status = "okay";
+};
+
+&usb_0_hsphy {
+	qcom,eud-base-addr = <0x8903000>;
 };
 
 &{/firmware} {
@@ -155,6 +486,12 @@
 };
 
 &soc {
+	vfio_dpu00_hpd0@0 {
+		compatible = "qcom,apps-pinctlr";
+		pinctrl-names = "default";
+		pinctrl-0 = <&edp0_hpd_ctrl>;
+	};
+
 	ethernet0: ethernet@23040000 {
 			compatible = "qcom,sa8620p-ethqos";
 			reg = <0x0 0x23040000 0x0 0x10000>,
@@ -187,6 +524,24 @@
 		power-domains = <&scmi16_dvfs 0>;
 		power-domain-names = "perf";
 		qcom,dev-name = "scmi_mdss0";
+	};
+
+	scmi_mdss0_safe {
+		compatible = "qcom,uscmi";
+
+		power-domains = <&scmi38_dvfs 0>;
+		power-domain-names = "perf";
+
+		qcom,dev-name = "scmi_mdss0_safe";
+	};
+
+	scmi_mdss0_secure {
+		compatible = "qcom,uscmi";
+
+		power-domains = <&scmi40_dvfs 0>;
+		power-domain-names = "perf";
+
+		qcom,dev-name = "scmi_mdss0_secure";
 	};
 
 	scmi_gfx {
@@ -291,6 +646,13 @@
 		power-domains = <&scmi25_pd 0>, <&scmi25_pd 1>;
 		power-domain-names = "power_regulator", "power_gpio";
 		qcom,dev-name = "scmi_bluetooth";
+	};
+
+	scmi_emac0 {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi42_pd 0>;
+		power-domain-names = "gvm_power_mdio";
+		qcom,dev-name = "scmi_emac0";
 	};
 
 	test_scmi_perf {
@@ -476,15 +838,16 @@
 		#size-cells = <2>;
 	};
 
-	qcom,dma-heaps {
+	qcom_dma_heaps: qcom,dma-heaps {
 		compatible = "qcom,dma-heaps";
 		status = "okay";
 
-		qcom,non-ecc {
-			qcom,dma-heap-name = "qcom,non-ecc";
-			qcom,dma-heap-type = <HEAP_TYPE_CARVEOUT>;
-			memory-region = <&non_ecc_heap_mem>;
+		qcom,tzcom {
+			qcom,dma-heap-name = "qcom,tzcom";
+			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			memory-region = <&tzcom_mem>;
 		};
+
 	};
 
 	qcom,secure-buffer {
@@ -543,6 +906,13 @@
 	#size-cells = <2>;
 	ranges;
 
+	dump_mem: mem_dump_region {
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		compatible = "shared-dma-pool";
+		reusable;
+		size = <0x0 0x3000000>;
+	};
+
 	tz_start_count: tz_start_count@146d87f8 {
 		reg = <0x0 0x146d87f8 0x0 0x8>;
 		no-map;
@@ -559,11 +929,6 @@
 		reusable;
 		alignment = <0x0 0x400000>;
 		size = <0x0 0x1400000>; /* 20M */
-	};
-
-	non_ecc_heap_mem: non_ecc_heap_mem_region@edb9a0000 {
-		reg = <0xe 0xdb9a0000 0x0 0x20000000>;
-		no-map;
 	};
 
 	audio_mdf_mem: audio_mdf_region@ae000000 {

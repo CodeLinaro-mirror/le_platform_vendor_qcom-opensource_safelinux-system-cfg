@@ -13,10 +13,14 @@
 #define LEMANS_NONSAFE_IVI_FILE "/etc/lemans/nonsafe_ivi.ini"
 #define LEMANS_FLEX_FILE "/etc/lemans/flex.ini"
 #define LEMANS_ADAS_FILE "/etc/lemans/adas.ini"
+#define MONACO_NONSAFE_IVI_FILE "/etc/monaco/nonsafe_ivi.ini"
+#define MONACO_FLEX_FILE "/etc/monaco/flex.ini"
+#define MONACO_ADAS_FILE "/etc/monaco/adas.ini"
 
 /* Gen 5 */
 #define NORD_NONSAFE_IVI_FILE "/etc/nord/nonsafe_ivi.ini"
 #define NORD_FLEX_FILE "/etc/nord/flex.ini"
+#define NORD_QCLGVM_FILE "/etc/nord/qclgvm.ini"
 #define NORD_ADAS_FILE "/etc/nord/adas.ini"
 #define NORD_SAFE_IVI_FILE "/etc/nord/safe_ivi.ini"
 #define SECA_NONSAFE_IVI_FILE "/etc/seca/nonsafe_ivi.ini"
@@ -28,18 +32,57 @@ char *sku_names[] = {"SAFE_IVI", "ADAS", "FLEX", "NONSAFE_IVI"};
 
 target_conf_t nonsafe_ivi_conf_lemans_8255 = {
 	.sku = "NONSAFE_IVI",
-	.pvm_total_num_cpus = 8,
-	.slice_count = 3,
+	.pvm_total_num_cpus = 2,
+	.slice_count = 4,
 	.slices = {
-		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 2 },
-		{ .name = "gvm.slice",    .cpu_start = 2, .total_cpu_num = 1 },
-		{ .name = "system.slice", .cpu_start = 2, .total_cpu_num = 1 },
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 1 },
+		{ .name = "gvm.slice",    .cpu_start = 1, .total_cpu_num = 1 },
+		{ .name = "system.slice", .cpu_start = 1, .total_cpu_num = 1 },
+		{ .name = "rt.slice",     .cpu_start = 0, .total_cpu_num = 2,
+		  .allow_cross_cluster = 1 },
 	}
 };
 
 target_conf_t flex_conf_lemans_8775 = {
 	.sku = "FLEX",
+	.pvm_total_num_cpus = 4,
+	.slice_count = 4,
+	.slices = {
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 3 },
+		{ .name = "gvm.slice",    .cpu_start = 3, .total_cpu_num = 1 },
+		{ .name = "system.slice", .cpu_start = 3, .total_cpu_num = 1 },
+		{ .name = "rt.slice",     .cpu_start = 0, .total_cpu_num = 4,
+		  .allow_cross_cluster = 1 },
+	}
+};
+
+target_conf_t adas_conf_lemans_8650 = {
+	.sku = "ADAS",
 	.pvm_total_num_cpus = 8,
+	.slice_count = 4,
+	.slices = {
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 4 },
+		{ .name = "misc.slice",   .cpu_start = 4, .total_cpu_num = 3 },
+		{ .name = "system.slice", .cpu_start = 7, .total_cpu_num = 1 },
+		{ .name = "rt.slice",     .cpu_start = 0, .total_cpu_num = 8,
+		  .allow_cross_cluster = 1 },
+	}
+};
+
+target_conf_t nonsafe_ivi_conf_monaco_7255 = {
+	.sku = "NONSAFE_IVI",
+	.pvm_total_num_cpus = 4,
+	.slice_count = 3,
+	.slices = {
+		{ .name = "pvm.slice",    .cpu_start = 4, .total_cpu_num = 4 },
+		{ .name = "gvm.slice",    .cpu_start = 4, .total_cpu_num = 4 },
+		{ .name = "system.slice", .cpu_start = 4, .total_cpu_num = 4 },
+	}
+};
+
+target_conf_t flex_conf_monaco_7775 = {
+	.sku = "FLEX",
+	.pvm_total_num_cpus = 4,
 	.slice_count = 3,
 	.slices = {
 		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 3 },
@@ -48,12 +91,14 @@ target_conf_t flex_conf_lemans_8775 = {
 	}
 };
 
-target_conf_t adas_conf_lemans_8650 = {
+target_conf_t adas_conf_monaco_8620 = {
 	.sku = "ADAS",
 	.pvm_total_num_cpus = 8,
-	.slice_count = 1,
+	.slice_count = 3,
 	.slices = {
-		{ .name = "pvm.slice", .cpu_start = 0, .total_cpu_num = 8 },
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 4 },
+		{ .name = "misc.slice",   .cpu_start = 4, .total_cpu_num = 3 },
+		{ .name = "system.slice", .cpu_start = 7, .total_cpu_num = 1 },
 	}
 };
 
@@ -106,33 +151,39 @@ target_conf_t adas_conf_nords = {
 target_conf_t safe_ivi_conf_seca = {
 	.sku = "SAFE_IVI",
 	.pvm_total_num_cpus = 4,
-	.slice_count = 3,
+	.slice_count = 4,
 	.slices = {
-		{ .name = "pvm.slice",    .cpu_start = 9, .total_cpu_num = 3 },
-		{ .name = "gvm.slice",    .cpu_start = 8, .total_cpu_num = 2 },
-		{ .name = "system.slice", .cpu_start = 8, .total_cpu_num = 2 },
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 3 },
+		{ .name = "gvm.slice",    .cpu_start = 2, .total_cpu_num = 2 },
+		{ .name = "system.slice", .cpu_start = 2, .total_cpu_num = 2 },
+		{ .name = "rt.slice",     .cpu_start = 0, .total_cpu_num = 4,
+		  .allow_cross_cluster = 1 },
 	}
 };
 
 target_conf_t nonsafe_ivi_conf_seca = {
 	.sku = "NONSAFE_IVI",
 	.pvm_total_num_cpus = 4,
-	.slice_count = 3,
+	.slice_count = 4,
 	.slices = {
-		{ .name = "pvm.slice",    .cpu_start = 9, .total_cpu_num = 3 },
-		{ .name = "gvm.slice",    .cpu_start = 8, .total_cpu_num = 2 },
-		{ .name = "system.slice", .cpu_start = 8, .total_cpu_num = 2 },
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 3 },
+		{ .name = "gvm.slice",    .cpu_start = 2, .total_cpu_num = 2 },
+		{ .name = "system.slice", .cpu_start = 2, .total_cpu_num = 2 },
+		{ .name = "rt.slice",     .cpu_start = 0, .total_cpu_num = 4,
+		  .allow_cross_cluster = 1 },
 	}
 };
 
 target_conf_t flex_conf_seca = {
 	.sku = "FLEX",
-	.pvm_total_num_cpus = 4,
-	.slice_count = 3,
+	.pvm_total_num_cpus = 5,
+	.slice_count = 4,
 	.slices = {
-		{ .name = "pvm.slice",    .cpu_start = 9, .total_cpu_num = 3 },
-		{ .name = "gvm.slice",    .cpu_start = 8, .total_cpu_num = 2 },
-		{ .name = "system.slice", .cpu_start = 8, .total_cpu_num = 2 },
+		{ .name = "pvm.slice",    .cpu_start = 0, .total_cpu_num = 3 },
+		{ .name = "gvm.slice",    .cpu_start = 3, .total_cpu_num = 2 },
+		{ .name = "system.slice", .cpu_start = 3, .total_cpu_num = 2 },
+		{ .name = "rt.slice",     .cpu_start = 0, .total_cpu_num = 4,
+		  .allow_cross_cluster = 1 },
 	}
 };
 
@@ -253,6 +304,33 @@ static int read_input_INIfile(target_conf_t *conf, const char *file_path)
 	return 0;
 }
 
+static bool is_qclgvm_mode(void)
+{
+	FILE *f = fopen("/proc/cmdline", "r");
+
+	if (!f)
+		return false;
+
+	char buf[4096] = {0};
+	bool found = false;
+
+	if (fgets(buf, sizeof(buf), f)) {
+		char *saveptr = NULL;
+		char *token = strtok_r(buf, " \t\n", &saveptr);
+
+		while (token) {
+			if (strcmp(token, "osconfig=PVM+QCLGVM") == 0) {
+				found = true;
+				break;
+			}
+			token = strtok_r(NULL, " \t\n", &saveptr);
+		}
+	}
+
+	fclose(f);
+	return found;
+}
+
 static int get_target_machine_name(char *machine_name)
 {
 	int bytes_read;
@@ -305,6 +383,12 @@ static void set_default_target_conf(const char *sku, const char *machine_name,
 		*conf = flex_conf_lemans_8775;
 	else if (strstr(machine_name, "8650") != NULL)
 		*conf = adas_conf_lemans_8650;
+	else if (strstr(machine_name, "7255") != NULL)
+		*conf = nonsafe_ivi_conf_monaco_7255;
+	else if (strstr(machine_name, "8620") != NULL)
+		*conf = adas_conf_monaco_8620;
+	else if (strstr(machine_name, "7775") != NULL)
+		*conf = flex_conf_monaco_7775;
 	else
 		fprintf(stderr, SD_ERR "unsupported machine or sku: %s\n", sku);
 }
@@ -362,22 +446,57 @@ static int get_cluster_start(int cpu_idx)
 
 static void compute_cpu_ranges(target_conf_t *conf, int max_cpu)
 {
-	int pvm_boot_start, non_pvm_boot_end;
+	int pvm_boot_start, pvm_boot_end;
+	int non_pvm_boot_start, non_pvm_boot_end;
 
-	if (conf->pvm_total_num_cpus >= max_cpu) {
-		pvm_boot_start   = 0;
-		non_pvm_boot_end = max_cpu - 1;
+	if (!conf->pvm_boot_from_top) {
+		/* Lemans/Seca (bottom-N): PVM owns 0..pvm_total-1 */
+		pvm_boot_start     = 0;
+		pvm_boot_end       = conf->pvm_total_num_cpus - 1;
+		if (pvm_boot_end >= max_cpu)
+			pvm_boot_end = max_cpu - 1;
+		non_pvm_boot_start = pvm_boot_end + 1;
+		non_pvm_boot_end   = max_cpu - 1;
+	} else if (conf->pvm_total_num_cpus >= max_cpu) {
+		/* Gen5 ADAS: PVM owns all CPUs */
+		pvm_boot_start     = 0;
+		pvm_boot_end       = max_cpu - 1;
+		non_pvm_boot_start = 0;
+		non_pvm_boot_end   = max_cpu - 1;
 	} else {
-		pvm_boot_start   = max_cpu - conf->pvm_total_num_cpus;
-		non_pvm_boot_end = pvm_boot_start - 1;
+		/* Nord (top-N): PVM owns top CPUs, non-PVM owns 0..pvm_start-1 */
+		pvm_boot_start     = max_cpu - conf->pvm_total_num_cpus;
+		pvm_boot_end       = max_cpu - 1;
+		non_pvm_boot_start = 0;
+		non_pvm_boot_end   = pvm_boot_start - 1;
 	}
 
 	for (int i = 0; i < conf->slice_count; i++) {
-		if (strcmp(conf->slices[i].name, "pvm.slice") == 0) {
+		/*
+		 * Boot dropin classification:
+		 * - gvm.slice and system.slice get the full non-PVM range at boot
+		 *   so gvm backends have access to all non-PVM CPUs before offlining.
+		 *   After offline-target-cpus runs, reconfig-cgrp-slices narrows them.
+		 * - All other slices (pvm.slice, misc.slice, rt.slice) that fall within
+		 *   the PVM range get the PVM boot range.
+		 */
+		bool is_gvm_side = (strcmp(conf->slices[i].name, "gvm.slice") == 0 ||
+				    strcmp(conf->slices[i].name, "system.slice") == 0);
+
+		if (!is_gvm_side && conf->slices[i].cpu_start >= pvm_boot_start &&
+				conf->slices[i].cpu_start <= pvm_boot_end) {
 			conf->slices[i].boot_cpu_start = pvm_boot_start;
-			conf->slices[i].boot_cpu_end   = max_cpu - 1;
+			conf->slices[i].boot_cpu_end   = pvm_boot_end;
+
+			/*
+			 * For cross-cluster slices in the PVM range (e.g. rt.slice),
+			 * align cpu_start to pvm_boot_start so the post-boot cpuset
+			 * covers the full PVM window regardless of fused-off CPUs.
+			 */
+			if (conf->slices[i].allow_cross_cluster)
+				conf->slices[i].cpu_start = pvm_boot_start;
 		} else {
-			conf->slices[i].boot_cpu_start = 0;
+			conf->slices[i].boot_cpu_start = non_pvm_boot_start;
 			conf->slices[i].boot_cpu_end   = non_pvm_boot_end;
 		}
 
@@ -428,25 +547,37 @@ int init_target_conf(target_conf_t *conf)
 				fprintf(stderr, SD_INFO "Bit extraction verified.\n");
 		}
 
-		if (SW_CONFIG_NONSAFE_IVI) {
+		switch (SW_CONFIG) {
+		case SW_CONFIG_TYPE_NONSAFE_IVI:
 			strlcpy(sku, "NONSAFE_IVI", sizeof(sku));
 			strlcpy(target_conf_file, is_nord ? NORD_NONSAFE_IVI_FILE : SECA_NONSAFE_IVI_FILE,
 					sizeof(target_conf_file));
-		} else if (SW_CONFIG_FLEX) {
+			break;
+		case SW_CONFIG_TYPE_FLEX:
 			strlcpy(sku, "FLEX", sizeof(sku));
 			strlcpy(target_conf_file, is_nord ? NORD_FLEX_FILE : SECA_FLEX_FILE,
 					sizeof(target_conf_file));
-		} else if (SW_CONFIG_ADAS) {
+			break;
+		case SW_CONFIG_TYPE_ADAS:
 			strlcpy(sku, "ADAS", sizeof(sku));
 			strlcpy(target_conf_file, is_nord ? NORD_ADAS_FILE : SECA_ADAS_FILE,
 					sizeof(target_conf_file));
-		} else if (SW_CONFIG_SAFE_IVI) {
+			break;
+		case SW_CONFIG_TYPE_SAFE_IVI:
 			strlcpy(sku, "SAFE_IVI", sizeof(sku));
 			strlcpy(target_conf_file, is_nord ? NORD_SAFE_IVI_FILE : SECA_SAFE_IVI_FILE,
 					sizeof(target_conf_file));
-		} else {
+			break;
+		default:
 			supported = false;
+			break;
 		}
+
+		/* qclgvm mode shares one config across all nord SKUs */
+		if (supported && is_nord && is_qclgvm_mode())
+			strlcpy(target_conf_file, NORD_QCLGVM_FILE,
+					sizeof(target_conf_file));
+
 #endif
 	} else if (strstr(machine_name, "8255") != NULL) {
 		strlcpy(sku, "NONSAFE_IVI", sizeof(sku));
@@ -460,13 +591,27 @@ int init_target_conf(target_conf_t *conf)
 		strlcpy(sku, "ADAS", sizeof(sku));
 		strlcpy(target_conf_file, LEMANS_ADAS_FILE,
 				sizeof(target_conf_file));
+	} else if (strstr(machine_name, "7255") != NULL) {
+		strlcpy(sku, "NONSAFE_IVI", sizeof(sku));
+		strlcpy(target_conf_file, MONACO_NONSAFE_IVI_FILE,
+				sizeof(target_conf_file));
+	} else if (strstr(machine_name, "8620") != NULL) {
+		strlcpy(sku, "ADAS", sizeof(sku));
+		strlcpy(target_conf_file, MONACO_ADAS_FILE,
+				sizeof(target_conf_file));
+	} else if (strstr(machine_name, "7775") != NULL) {
+		strlcpy(sku, "FLEX", sizeof(sku));
+		strlcpy(target_conf_file, MONACO_FLEX_FILE,
+				sizeof(target_conf_file));
 	} else {
 		supported = false;
 	}
 
 	if (!supported) {
-		fprintf(stderr, SD_ERR "Machine not supported\n");
-		return -EINVAL;
+		fprintf(stderr, SD_INFO "Machine %s not supported, skipping configuration\n",
+				machine_name);
+		conf->slice_count = 0;
+		return 0;
 	}
 
 	ret = read_input_INIfile(conf, target_conf_file);
@@ -476,6 +621,12 @@ int init_target_conf(target_conf_t *conf)
 				"Failed to read input %s file\n", target_conf_file);
 		set_default_target_conf(sku, machine_name, conf);
 	}
+
+	/* Lemans (Gen4) places PVM at bottom of CPU range; Gen5 at top */
+	conf->pvm_boot_from_top = (strstr(machine_name, "8255") != NULL ||
+				   strstr(machine_name, "8775") != NULL ||
+				   strstr(machine_name, "8650") != NULL ||
+				   strstr(machine_name, "8787") != NULL) ? 0 : 1;
 
 	int max_cpu = get_max_cpu_index() + 1;
 

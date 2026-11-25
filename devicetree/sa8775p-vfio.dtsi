@@ -110,7 +110,7 @@
 	ssctl_service@4c8000 {
 		compatible = "qcom,vfio-platform";
 		reg =   <0x0 0x004c8000 0x0 0x1000>,
-			<0x0 0x1F40000 0x0 0x40000>;
+			<0x0 0x1F60000 0x0 0x20000>;
 		iommus = <&apps_smmu 0x3081 0x0>;
 		dma-coherent;
 	};
@@ -208,6 +208,9 @@
 			<0x0 0x16000000 0x0 0x1000000>,
 			<0x0 0x07040000 0x0 0x70000>,
 			<0x0 0x04B0E000 0x0 0x1000>;
+
+		interrupts = <GIC_SPI 270 IRQ_TYPE_EDGE_RISING>;
+
 		iommus = <&apps_smmu 0x1C20 0x0>;
 		dma-coherent;
 	};
@@ -218,13 +221,6 @@
 			 <&apps_smmu 0x04E0 0x40>;
 		dma-coherent;
 	};
-
-        qdss_etr_irq {
-                compatible = "qcom,vfio-platform";
-		interrupts = <GIC_SPI 270 IRQ_TYPE_EDGE_RISING>;
-		iommus = <&apps_smmu 0x2600 0x0>;
-                dma-coherent;
-        };
 
 	cdsp0_cb@1 {
 		compatible = "qcom,vfio-platform";
@@ -751,7 +747,8 @@
 			<0x0 0x18422000 0x0 0x1000>,
 			<0x0 0x18423000 0x0 0x1000>,
 			<0x0 0x780000 0x0 0x1000>,
-			<0x0 0xDB1DB000 0x0 0x3000>;
+			<0x0 0xDB1DB000 0x0 0x3000>,
+			<0x0 0x17C10000 0x0 0x1000>;
 		iommus = <&apps_smmu 0x3903 0x0>;
 		interrupts-extended = <&ipcc1 IPCC_CLIENT_SAIL0 0x1 IRQ_TYPE_EDGE_RISING>,
 				      <&ipcc1 IPCC_CLIENT_SAIL1 0x1 IRQ_TYPE_EDGE_RISING>,
@@ -789,6 +786,12 @@
 			<0x0 0x00780000 0x0 0x10000>;
 		iommus = <&apps_smmu 0x1020 0x0>;
 		dma-coherent;
+	};
+
+	psail_auditor@d0056000 {
+		compatible = "qcom,vdev-device";
+		memory-region = <&gearvm_psail_mem>;
+		reg = <0x0 0xd0056000 0x0 0x1000>;
 	};
 
 	sail_mailbox: sail-mailbox@90d80000 {
@@ -1014,7 +1017,7 @@
 		pinctrl-0 = <&edp3_hpd_ctrl>;
 	};
 
-	vfio_kgsl@3d00000 {
+	vfio_kgsl: vfio_kgsl@3d00000 {
 		name = "vfio_kgsl";
 		compatible = "qcom,kiumd-platform";
 
@@ -1041,7 +1044,7 @@
 		iommu-faults;
 	};
 
-	vfio_gmu {
+	vfio_gmu: vfio_gmu {
 		compatible = "qcom,vfio-platform";
 		reg = <0x0 0x1 0x0 0x0>,
 			<0x0 0x01fc0000 0x0 0x38000>;
@@ -1052,7 +1055,7 @@
 		iommu-faults;
 	};
 
-	vfio_gmu_db {
+	vfio_gmu_db: vfio_gmu_db {
 		compatible = "qcom,vfio-platform";
 		reg = <0x0 0x1 0x0 0x0>;
 		iommus = <&adreno_smmu 0x4 0xc00>;
@@ -1061,7 +1064,7 @@
 		iommu-faults;
 	};
 
-	vfio_kgsl_secure {
+	vfio_kgsl_secure: vfio_kgsl_secure {
 		compatible = "qcom,vfio-platform";
 		reg = <0x0 0x1 0x0 0x0>;
 		iommus = <&adreno_smmu 0x2 0xc00>;
@@ -1073,7 +1076,7 @@
 		iommu-faults;
 	};
 
-	vfio_kgsl_lpac {
+	vfio_kgsl_lpac: vfio_kgsl_lpac {
 		compatible = "qcom,kiumd-platform";
 		reg = <0x0 0x1 0x0 0x0>;
 		iommus = <&adreno_smmu 0x1 0xc00>;
@@ -1303,5 +1306,10 @@
 	pil_camera_mem: pil-camera@95200000 {
 		reg = <0x0 0x95200000 0x0 0x800000>;
 		no-map;
+	};
+
+	gearvm_psail_mem: gearvm_psail_region@d0056000 {
+		no-map;
+		reg = <0x0 0xd0056000 0x0 0x1000>;
 	};
 };

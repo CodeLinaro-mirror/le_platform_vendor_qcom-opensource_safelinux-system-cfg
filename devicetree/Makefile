@@ -30,6 +30,8 @@ dtb-y += sa8650p-ride-mx/sa8650p-ride-mx.dtb
 dtb-y += sa7255p-ride/sa7255p_overlay.dtbo
 dtb-y += sa7255p-ride/sa7255p-v3_overlay.dtbo
 dtb-y += sa7255p-ride/sa7255p_overlay_pcie_ep.dtbo
+dtb-y += sa7255p-ride/sa7255p-adp-star_overlay.dtbo
+dtb-y += sa7255p-ride/sa7255p-vm-adp-star_overlay.dtbo
 dtb-y += sa8775p-v3_overlay.dtbo
 dtb-y += sa8255p-ride/sa8255p_overlay.dtbo
 dtb-y += sa8255p-ride/sa8255p-v3_overlay.dtbo
@@ -83,6 +85,8 @@ dtb-y += sa8775p-ddr-36gb_overlay.dtbo
 
 dtb-y += sa7255p-ride/sa7255p-ddr-0gvm-12gb_overlay.dtbo
 dtb-y += sa7255p-ride/sa7255p-ddr-1gvm-12gb_overlay.dtbo
+dtb-y += sa7255p-ride/sa7255p-ddr-1gvm-8gb_overlay.dtbo
+dtb-y += sa7255p-ride/sa7255p-ddr-0gvm-8gb_overlay.dtbo
 dtb-y += sa8255p-ride/sa8255p-ddr-0gvm-12gb_overlay.dtbo
 dtb-y += sa8255p-ride/sa8255p-ddr-0gvm-36gb_overlay.dtbo
 dtb-y += sa8255p-ride/sa8255p-ddr-1gvm-36gb_overlay.dtbo

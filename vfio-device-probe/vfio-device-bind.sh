@@ -4,6 +4,8 @@
 
 # shellcheck disable=SC1090
 
+modprobe iommu_faults
+
 KGSL_OVERRIDE_DIR="/sys/bus/platform/devices/1.vfio_kgsl_lpac/driver_override"
 VFIO_BIND_DIR="/usr/lib/vfio-bind.d"
 SECA_CONF="${VFIO_BIND_DIR}/seca_dev.conf"
@@ -62,12 +64,13 @@ select_conf_file()
     # soc_id to machine mapping:
     # 742 -> QAM8787P
     # 690 -> QAM8797P
+    # 798 -> IQ10800MD
     # 689 -> QAM8397P
     case "${socid}" in
         742)
             [ -f "${SECA_CONF}" ] && echo "${SECA_CONF}" && return 0
             ;;
-        689|690)
+        689|690|798)
             [ -f "${NORD_CONF}" ] && echo "${NORD_CONF}" && return 0
             ;;
     esac
@@ -76,7 +79,7 @@ select_conf_file()
         *QAM8787P*)
             [ -f "${SECA_CONF}" ] && echo "${SECA_CONF}" && return 0
             ;;
-        *QAM8397P*|*QAM8797P*)
+        *QAM8397P*|*QAM8797P*|*IQ10*)
             [ -f "${NORD_CONF}" ] && echo "${NORD_CONF}" && return 0
             ;;
     esac

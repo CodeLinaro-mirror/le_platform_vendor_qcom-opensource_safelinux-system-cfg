@@ -45,8 +45,10 @@
 				&auto_vm1_vscmi_ring
 				&auto_vm1_vblk20_ring
 				&auto_vm1_vblk21_ring
-				&auto_vm1_resv0_ring
-				&auto_vm1_resv1_ring
+				&auto_vm1_glink_lv_ring
+				&auto_vm1_frpc_ring
+				&auto_vm1_ssr_ring
+				&auto_vm1_resv_ring
 				&auto_vm1_swiotlb>;
 	};
 
@@ -250,14 +252,39 @@
 		qcom,label = <0x127>;
 	};
 
+	auto_vm1_be40: auto_vm1_be40@128 {
+		qcom,vm = <&auto_vm1>;
+		qcom,label = <0x128>;
+	};
+
+	auto_vm1_be58: auto_vm1_be58@13A {
+		qcom,vm = <&auto_vm1>;
+		qcom,label = <0x13A>;
+	};
+
+	auto_vm1_be59: auto_vm1_be59@13B {
+		qcom,vm = <&auto_vm1>;
+		qcom,label = <0x13B>;
+	};
+
 	auto_vm_1: gh-secure-vm-loader@1 {
 		compatible = "qcom,gh-secure-vm-loader";
 		qcom,pas-id = <45>;
 		qcom,vmid = <53>;
 		qcom,firmware-name = "autoghgvmlv";
 		qcom,firmware-index = <0>;
-		memory-region = <&auto_vm_1_mem_0 &auto_vm_1_mem_1 &auto_vm_1_mem_2>;
-		shared-regions = <&tlmm &qupv3_id_0 &qupv3_id_1 &qupv3_id_2>;
+		memory-region = <&auto_vm_1_mem_0
+				&auto_vm_1_mem_1
+				&auto_vm_1_mem_2
+				>;
+		shared-regions = <&vm_1_glink_cma_mem
+				&vm_1_cp_pixel
+				&vm_1_cp_bitstream
+				&tlmm
+				&qupv3_id_0
+				&qupv3_id_1
+				&qupv3_id_2
+				>;
 		enable-gvm-dump;
 		virtio-backends = <&auto_vm1_be0
 				&auto_vm1_be1
@@ -298,7 +325,9 @@
 				&auto_vm1_be36
 				&auto_vm1_be37
 				&auto_vm1_be38
-				&auto_vm1_be39>;
+				&auto_vm1_be39
+				&auto_vm1_be58
+				&auto_vm1_be59>;
 	};
 };
 
@@ -306,6 +335,14 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 	ranges;
+
+	vm_1_glink_cma_mem: vm_1_glink_cma_mem@91ba1000 {
+		no-map;
+		reg = <0x0 0x91ba1000 0x0 0x12000>;
+		qcom,dst-vmids = <AC_VM_CDSP_Q6_ELF>;
+		qcom,dst-perms = <QCOM_PERM_RWX>;
+		gunyah-label = <0x150>;
+	};
 
 	auto_vm1_vblk0_ring: auto_vm1_vblk0_ring@f00000000 {
 		no-map;
@@ -535,16 +572,28 @@
 		gunyah-label = <0x125>;
 	};
 
-	auto_vm1_resv0_ring: auto_vm1_resv0_ring@f001de000 {
+	auto_vm1_glink_lv_ring: auto_vm1_glink_lv_ring@f001de000 {
 		no-map;
-		reg = <0xf 0x001DE000 0x0 0x8000>;
+		reg = <0xf 0x001DE000 0x0 0x2000>;
 		gunyah-label = <0x126>;
 	};
 
-	auto_vm1_resv1_ring: auto_vm1_resv1_ring@f001e6000 {
+	auto_vm1_frpc_ring: auto_vm1_frpc_ring@f001e0000 {
+		no-map;
+		reg = <0xf 0x001E0000 0x0 0x4000>;
+		gunyah-label = <0x127>;
+	};
+
+	auto_vm1_ssr_ring: auto_vm1_ssr_ring@f001e4000 {
+		no-map;
+		reg = <0xf 0x001E4000 0x0 0x2000>;
+		gunyah-label = <0x13A>;
+	};
+
+	auto_vm1_resv_ring: auto_vm1_resv_ring@f001e6000 {
 		no-map;
 		reg = <0xf 0x001E6000 0x0 0xF1A000>;
-		gunyah-label = <0x127>;
+		gunyah-label = <0x13B>;
 	};
 
 	auto_vm1_swiotlb: auto_vm1_swiotlb@f01100000 {
@@ -553,9 +602,23 @@
 		gunyah-label = <0x140>;
 	};
 
+	vm_1_cp_pixel: vm_1_cp_pixel@B10000000 {
+		no-map;
+		reg = <0xB 0x10000000 0x0 0x20000000>;
+		gunyah-label = <0xD0A>;
+		qcom,is-phantom;
+	};
+
+	vm_1_cp_bitstream: vm_1_cp_bitstream@B30000000 {
+		no-map;
+		reg = <0xB 0x30000000 0x0 0x10000000>;
+		gunyah-label = <0xD09>;
+		qcom,is-phantom;
+	};
+
 	auto_vm_1_mem_0: auto_vm_1_mem_0@f3300000 {
 		no-map;
-		reg = <0x0 0xF3300000 0x0 0xCD00000>;
+		reg = <0x0 0xF3300000 0x0 0x1CD00000>;
 	};
 
 	auto_vm_1_mem_1: auto_vm_1_mem_1@f02000000 {
@@ -563,9 +626,9 @@
 		reg = <0xf 0x02000000 0x0 0x58400000>;
 	};
 
-	auto_vm_1_mem_2: auto_vm_1_mem_2@100000000 {
+	auto_vm_1_mem_2: auto_vm_1_mem_2@110800000 {
 		no-map;
-		reg = <0x1 0x00000000 0x0 0xC0000000>;
+		reg = <0x1 0x10800000 0x0 0xAF800000>;
 	};
 };
 
