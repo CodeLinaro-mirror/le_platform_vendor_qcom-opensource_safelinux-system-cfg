@@ -85,6 +85,16 @@
 
 		qcom,dev-name = "scmi_usb2_phy2";
 	};
+
+	scmi_emac_pass1 {
+		compatible = "qcom,uscmi";
+
+		power-domains = <&scmi8_pd 0>, <&scmi8_pd 1>,<&scmi8_dvfs 0>;
+		power-domain-names = "power_core", "power_mdio","perf_serdes";
+
+		qcom,dev-name = "scmi_emac_pass1";
+		status = "disabled";
+	};
 };
 
 &uart3 {
