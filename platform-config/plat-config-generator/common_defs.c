@@ -352,10 +352,16 @@ static int get_target_machine_name(char *machine_name)
 	return 0;
 }
 
+static bool is_nord_machine(const char *machine_name)
+{
+	return strstr(machine_name, "8797") != NULL ||
+	       strstr(machine_name, "IQ10") != NULL;
+}
+
 static void set_default_target_conf(const char *sku, const char *machine_name,
 									target_conf_t *conf)
 {
-	if (strstr(machine_name, "8797") != NULL) {
+	if (is_nord_machine(machine_name)) {
 		if (strcmp(sku, "SAFE_IVI") == 0)
 			*conf = safe_ivi_conf_nords;
 		else if (strcmp(sku, "NONSAFE_IVI") == 0)
@@ -533,10 +539,10 @@ int init_target_conf(target_conf_t *conf)
 		return -1;
 	}
 
-	if (strstr(machine_name, "8797") != NULL || strstr(machine_name, "8787") != NULL) {
+	if (is_nord_machine(machine_name) || strstr(machine_name, "8787") != NULL) {
 #if IS_GEN5
 		unsigned int sku_id_by_bits;
-		bool is_nord = strstr(machine_name, "8797") != NULL;
+		bool is_nord = is_nord_machine(machine_name);
 
 		initialize_softsku_config();
 		if (get_status_bits(softsku_spare_0, 8, 9, &sku_id_by_bits))
