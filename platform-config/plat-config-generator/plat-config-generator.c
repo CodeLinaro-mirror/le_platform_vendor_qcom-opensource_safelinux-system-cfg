@@ -1,10 +1,36 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-
 #include "platform_cfgs.h"
-
 // This length must fit absolute path of drop-in file.
 // Drop-in file example file name: /run/systemd/generator/pvm.slice.d/override.conf
+
+/*
+ * Bring all configured CPUs online before slice ranges are computed.
+ * Equivalent to:
+ *   for f in /sys/devices/system/cpu/cpu[0-9]*\/online; do echo 1 > "$f"; done
+ * Failures are logged and do not abort the generator.
+ */
+static void online_all_cpus(void)
+{
+	char online_path[FILE_PATH_LEN];
+	long nr_cpus = sysconf(_SC_NPROCESSORS_CONF);
+
+	if (nr_cpus <= 0) {
+		fprintf(stderr, SD_ERR "Failed to get configured CPU count\n");
+		return;
+	}
+
+	for (int cpu = 0; cpu < nr_cpus; ++cpu) {
+		snprintf(online_path, sizeof(online_path), CPU_ONLINE_PATH, cpu);
+
+		/* Non-hotpluggable CPUs (e.g. cpu0) may not expose "online" */
+		if (access(online_path, F_OK) != 0)
+			continue;
+
+		if (!write_sysfs(online_path, "1"))
+			fprintf(stderr, SD_INFO "Failed to online cpu%d, continuing\n", cpu);
+	}
+}
 
 static int config_irqbalance_mask(int max_cpu, int start_cpu, int end_cpu)
 {
@@ -16,12 +42,13 @@ static int config_irqbalance_mask(int max_cpu, int start_cpu, int end_cpu)
 	char irq_mask_dir[FILE_PATH_LEN] = "/run/systemd/generator/irqbalance.d";
 	char irq_mask_path[FILE_PATH_LEN] =
 		"/run/systemd/generator/irqbalance.d/irqbalance.env";
+
 	mask1_start = 0;
 	mask1_end = start_cpu - 1;
 	mask2_start = end_cpu + 1;
 	mask2_end = max_cpu - 1;
-	len = snprintf(mask_env, sizeof(mask_env), "IRQBALANCE_BANNED_CPULIST=");
 
+	len = snprintf(mask_env, sizeof(mask_env), "IRQBALANCE_BANNED_CPULIST=");
 	if (mask1_end >= 0) {
 		if (mask2_start < max_cpu)
 			snprintf(mask_env + len, sizeof(mask_env) - len, "%d-%d,%d-%d",
@@ -40,13 +67,11 @@ static int config_irqbalance_mask(int max_cpu, int start_cpu, int end_cpu)
 
 	create_dir(irq_mask_dir);
 	fptr = fopen(irq_mask_path, "w");
-
 	if (!fptr) {
 		fprintf(stderr, SD_ERR "Failed to open %s for writing: %s\n", irq_mask_path,
 			strerror(errno));
 		return -errno;
 	}
-
 	fprintf(fptr, "%s", mask_env);
 	fclose(fptr);
 	return 0;
@@ -61,8 +86,8 @@ static int write_slice_dropin(const char *dir_path,
 
 	snprintf(dropin_file_path, sizeof(dropin_file_path), "%s/%s", dir_path,
 			DROPIN_FILE_NAME);
-	fptr = fopen(dropin_file_path, "w");
 
+	fptr = fopen(dropin_file_path, "w");
 	if (!fptr) {
 		fprintf(stderr, SD_ERR "Failed to open %s for writing: %s\n", dropin_file_path,
 				strerror(errno));
@@ -82,6 +107,13 @@ int main(int argc, char **argv)
 	target_conf_t conf;
 	const char *generator_abs_dir = "/run/systemd/generator";
 
+	/*
+	 * init_target_conf() derives max_cpu from /sys/devices/system/cpu/online
+	 * and cluster boundaries from per-CPU topology, so all CPUs must be
+	 * online before slice CPU ranges are computed.
+	 */
+	online_all_cpus();
+
 	if (init_target_conf(&conf) != 0)
 		return -1;
 
@@ -93,7 +125,6 @@ int main(int argc, char **argv)
 		create_dir(slice_dir);
 		rc = write_slice_dropin(slice_dir, conf.slices[i].boot_cpu_start,
 					conf.slices[i].boot_cpu_end);
-
 		if (rc) {
 			fprintf(stderr, SD_ERR "Failed to write slice dropin file for %s\n",
 					conf.slices[i].name);
@@ -108,7 +139,6 @@ int main(int argc, char **argv)
 
 	if (pvm_boot_start >= 0 && pvm_boot_end >= 0) {
 		max_cpu = sysconf(_SC_NPROCESSORS_CONF);
-
 		if (config_irqbalance_mask(max_cpu, pvm_boot_start, pvm_boot_end))
 			fprintf(stderr, SD_ERR "Failed to config irqbalance!\n");
 	}
